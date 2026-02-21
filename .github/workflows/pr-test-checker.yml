@@ -1,0 +1,16 @@
+name: PR Test Checker
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check-tests:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: platanus-build-night/platanus-build-night-26-ba-LucianoNeimark@v1
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
